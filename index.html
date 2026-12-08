@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Cipotua · Salchipapería costeña</title>
+<meta name="claude:search" content="Página de inicio de una salchipapería costeña con colores negro y dorado, ilustración animada de una salchipapa y botón destacado hacia el menú para pedir. Muestra el horario con aviso de abierto o cerrado, acceso al mapa, Instagram y WhatsApp, y un botón para cambiar entre modo claro y oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e8;--card:#fff;--ink:#1a1406;--mut:#6b5a2e;--gold:#e8a317;--gold2:#b97a06;--line:#ead9ad;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--card:#141210;--ink:#fff7e3;--mut:#c9b88a;--gold:#f4b322;--gold2:#f4b322;--line:#3a311c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--card:#141210;--ink:#fff7e3;--mut:#c9b88a;--gold:#f4b322;--gold2:#f4b322;--line:#3a311c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font:400 30px "Kaushan Script",cursive;color:var(--gold2);text-decoration:none}
+.theme{border:2px solid var(--gold);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:700 14px Montserrat;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:30px 0 50px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}}
+h1{font:400 clamp(52px,11vw,100px)/.95 "Kaushan Script",cursive;margin:0;color:var(--gold2)}
+.sub{font-weight:800;letter-spacing:.25em;font-size:13px;color:var(--mut);margin:8px 0 18px}
+.lead{font-size:19px;max-width:30ch;margin:0 0 26px}
+@media(max-width:760px){.lead{margin-inline:auto}}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:22px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.dot{width:10px;height:10px;border-radius:50%;background:#2f9e44}.closed .dot{background:#d9480f}
+.cta{display:inline-block;background:var(--gold);color:#1a1406;font:800 20px Montserrat;padding:18px 34px;border-radius:20px;text-decoration:none;box-shadow:0 8px 0 var(--gold2);animation:pulse 2.2s infinite;transition:transform .15s}
+.cta:hover{transform:translateY(-3px)}.cta:active{transform:translateY(4px);box-shadow:0 4px 0 var(--gold2)}
+@keyframes pulse{0%,100%{outline:0 solid transparent}50%{outline:8px solid color-mix(in srgb,var(--gold) 30%,transparent)}}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.art{max-width:360px;margin:0 auto;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-2deg)}}
+.fry{transform-origin:bottom;animation:wig 2.6s ease-in-out infinite}
+.fry:nth-child(2n){animation-delay:.4s}.fry:nth-child(3n){animation-delay:.9s}
+@keyframes wig{50%{transform:rotate(4deg)}}
+.steam{animation:steam 3s ease-in infinite;opacity:0}.steam+.steam{animation-delay:1.5s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-30px)}}
+h2{font:400 40px "Kaushan Script",cursive;color:var(--gold2);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding-bottom:40px}
+.box{background:var(--card);border:2px solid var(--gold);border-radius:24px;padding:22px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.box.in{opacity:1;transform:none}
+.h{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+.h:last-child{border:0}.h.today{color:var(--gold2)}
+.btn{display:inline-block;margin-top:14px;border:2px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:14px;font-weight:800;text-decoration:none}
+.btn:hover{background:var(--gold);color:#1a1406}
+.pin{font-size:54px;display:inline-block;animation:bounce 1.6s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+footer{text-align:center;padding:30px 0 40px;font:400 22px "Kaushan Script",cursive;color:var(--gold2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{opacity:1;transform:none}}
+</style></head><body>
+<div class="wrap">
+<div class="top"><a class="logo" href="#">La Cipotua</a><button class="theme" id="theme" aria-label="Cambiar modo claro u oscuro">🌙 Oscuro</button></div>
+<section class="hero">
+<div>
+<h1>La Cipotua</h1>
+<div class="sub">SALCHIPAPERÍA</div>
+<p class="lead">Sabor costeño en cada bocado: salchipapas cargadas desde la Mini hasta la Pal parche, para 8.</p>
+<div class="status" id="status"><span class="dot"></span><span id="stxt">Consultando horario…</span></div><br>
+<a class="cta" href="menu.html">🍟 Ver menú y pedir</a>
+<p class="note">Arma tu pedido y te llega directo a nuestro WhatsApp.</p>
+</div>
+<svg class="art" viewBox="0 0 300 320" role="img" aria-label="Ilustración de una salchipapa">
+<path class="steam" d="M120 40q-10-15 0-30" stroke="var(--mut)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="steam" d="M180 40q10-15 0-30" stroke="var(--mut)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="#f6c453" stroke="#b97a06" stroke-width="3">
+<rect class="fry" x="80" y="60" width="22" height="120" rx="5" transform="rotate(-14 91 180)"/>
+<rect class="fry" x="112" y="45" width="22" height="135" rx="5"/>
+<rect class="fry" x="145" y="38" width="22" height="140" rx="5" transform="rotate(5 156 178)"/>
+<rect class="fry" x="178" y="52" width="22" height="128" rx="5" transform="rotate(12 189 180)"/>
+<rect class="fry" x="205" y="75" width="22" height="110" rx="5" transform="rotate(20 216 185)"/>
+</g>
+<g fill="#c0392b"><ellipse cx="110" cy="150" rx="22" ry="14"/><ellipse cx="160" cy="140" rx="22" ry="14"/><ellipse cx="200" cy="155" rx="20" ry="13"/></g>
+<path d="M85 140q30 20 60 0t70 5" stroke="#fff3c4" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M60 160h180l-22 140H82z" fill="#1a1406" stroke="var(--gold)" stroke-width="5"/>
+<path d="M120 205l10-14 10 10 10-14 10 14 10-10 10 14z" fill="var(--gold)"/>
+<text x="150" y="255" text-anchor="middle" font-family="Kaushan Script" font-size="30" fill="var(--gold)">Cipotua</text>
+</svg>
+</section>
+<div class="grid">
+<div class="box"><h2>Horario</h2><div id="hours"></div></div>
+<div class="box" style="text-align:center"><h2>Encuéntranos</h2><span class="pin">📍</span><p>Busca «La Cipotua Salchipapas» en Google Maps y llega fácil.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=la%20cipotua%20salchipapas" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+<div class="box" style="text-align:center"><h2>Síguenos</h2><p>Promos, combos y antojos todos los días en nuestro Instagram.</p><a class="btn" href="https://www.instagram.com/lacipotua" target="_blank" rel="noopener">📸 @lacipotua</a><br><a class="btn wa" href="#" target="_blank" rel="noopener">💬 Escríbenos al WhatsApp</a></div>
+</div>
+<div style="text-align:center;padding-bottom:20px"><a class="cta" href="menu.html">🍟 Pide ya tu salchipapa</a></div>
+<footer>¡Gracias por ser parte de esta aventura!</footer>
+</div>
+<script>
+// ═══ NÚMERO DE WHATSAPP: cámbialo SOLO aquí (57 + celular, sin espacios ni +) ═══
+const WHATSAPP="573116654652";
+document.querySelectorAll(".wa").forEach(a=>a.href="https://wa.me/"+WHATSAPP);
+const root=document.documentElement,tb=document.getElementById("theme");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+const label=()=>tb.textContent=isDark()?"☀️ Claro":"🌙 Oscuro";
+try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
+label();
+tb.onclick=()=>{root.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}label()};
+// Horario: [día (0=domingo), abre, cierra] en horas de Bogotá
+const H=[["Domingo","3:00 pm – 11:00 pm",[0],15,23],["Lunes a jueves","3:00 pm – 10:00 pm",[1,2,3,4],15,22],["Viernes","Cerrado",[5]],["Sábado","7:00 pm – 12:00 am",[6],19,24]];
+const now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Bogota"})),d=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+document.getElementById("hours").innerHTML=H.map(r=>`<div class="h${r[2].includes(d)?" today":""}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+const t=H.find(r=>r[2].includes(d)),open=t[3]!=null&&hr>=t[3]&&hr<t[4];
+document.getElementById("stxt").textContent=open?"Abierto ahora · haz tu pedido":t[3]==null?"Hoy viernes estamos cerrados":hr<t[3]?`Hoy abrimos a las ${t[1].split(" –")[0]}`:"Ya cerramos por hoy";
+if(!open)document.getElementById("status").classList.add("closed");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.15});
+document.querySelectorAll(".box").forEach(b=>io.observe(b));
+</script></body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Cipotua · Salchipapería</title>
+<meta name="claude:search" content="Menú interactivo de una salchipapería costeña con salchipapas en cinco tamaños, entradas, adiciones, bebidas y salsas. El cliente arma su pedido en un carrito y lo envía por WhatsApp. Diseño negro y dorado con letras manuscritas, al estilo de una carta de comida rápida.">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e8;--card:#fff;--ink:#1a1406;--mut:#6b5a2e;--gold:#e8a317;--gold2:#c4860a;--line:#ead9ad;--chip:#fbefd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--card:#141210;--ink:#fff7e3;--mut:#c9b88a;--gold:#f4b322;--gold2:#f4b322;--line:#3a311c;--chip:#241d0e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--card:#141210;--ink:#fff7e3;--mut:#c9b88a;--gold:#f4b322;--gold2:#f4b322;--line:#3a311c;--chip:#241d0e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Montserrat,system-ui,sans-serif;padding-bottom:90px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:26px 0 8px}
+h1{font:400 clamp(44px,13vw,72px)/1 "Kaushan Script",cursive;margin:0;color:var(--gold2)}
+.sub{font-weight:800;letter-spacing:.2em;font-size:12px;color:var(--mut)}
+.tag{font-family:"Kaushan Script",cursive;font-size:20px;margin:6px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+nav button{flex:none;border:2px solid var(--gold);background:none;color:var(--ink);font:700 14px Montserrat,sans-serif;padding:7px 14px;border-radius:99px;cursor:pointer}
+nav button.on{background:var(--gold);color:#1a1406}
+h2{font:400 30px "Kaushan Script",cursive;color:var(--gold2);margin:22px 0 10px}
+.dish{background:var(--card);border:2px solid var(--gold);border-radius:22px;padding:16px;margin-bottom:16px}
+.dish h3{margin:0;font:400 26px "Kaushan Script",cursive}
+.ing{color:var(--mut);font-size:13px;margin:6px 0 12px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.sz{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:8px;text-align:left;cursor:pointer;font:inherit}
+.sz b{display:block;font-size:14px}.sz small{color:var(--mut)}.sz span{display:block;font-weight:800;color:var(--gold2)}
+.sz:active{transform:scale(.97)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row .p{font-weight:800;color:var(--gold2);white-space:nowrap}
+.add{border:0;background:var(--gold);color:#1a1406;font:800 18px Montserrat;width:34px;height:34px;border-radius:50%;cursor:pointer;flex:none}
+.sauces{display:flex;flex-wrap:wrap;gap:8px}
+.sauces label{border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}
+.sauces input{accent-color:var(--gold)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:6}
+.bar button,.send{width:100%;max-width:720px;display:block;margin:0 auto;border:0;border-radius:16px;background:var(--gold);color:#1a1406;font:800 16px Montserrat;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.panel h2{margin-top:0;display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);background:none;color:var(--ink);font-weight:800;cursor:pointer}
+input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:4px 0 10px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0}
+.err{color:#d9480f;font-weight:700;min-height:1em}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+footer{text-align:center;font-family:"Kaushan Script",cursive;color:var(--gold2);font-size:20px;margin:30px 0}
+</style></head><body>
+<div class="wrap">
+<header><a href="index.html" style="text-decoration:none"><h1>La Cipotua</h1></a><div class="sub">SALCHIPAPERÍA</div><p class="tag">Sabor costeño en cada bocado</p></header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer>¡Gracias por ser parte de esta aventura!</footer>
+</div>
+<div class="bar"><button id="cartBtn">Tu pedido está vacío</button></div>
+<div class="sheet" id="sheet"><div class="panel">
+<h2>Tu pedido <button class="x" id="close" aria-label="Cerrar">×</button></h2>
+<div id="items"></div>
+<div class="tot"><span>Total</span><span id="total">$0</span></div>
+<label>Nombre<input type="text" id="nombre" autocomplete="name"></label>
+<label>Entrega<select id="entrega"><option>Domicilio</option><option>Recoger en el local</option></select></label>
+<label id="dirL">Dirección y barrio<input type="text" id="dir" autocomplete="street-address"></label>
+<label>Pago<select id="pago"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option></select></label>
+<label>Notas (opcional)<textarea id="nota" rows="2" placeholder="Ej.: sin lechuga, el ají aparte"></textarea></label>
+<p class="err" id="err"></p>
+<a class="send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+// ═══ NÚMERO DE WHATSAPP: cámbialo SOLO aquí (57 + celular, sin espacios ni +) ═══
+const WHATSAPP="573116654652";
+const SIZES=[["Mini","niñ@"],["Pa mí","pa 1"],["Mediana","pa 2"],["Familiar","pa 4"],["Pal parche","pa 8"]];
+const SP=[
+["BacanaMx","Papa, salchicha, chorizo, salsa birria, capa de salsas, queso costeño, plátano maduro, carne de res, lechuga, ripio/fosforito, maíz, queso mozarella, aguacate",[13000,25000,37500,63800,108500]],
+["Cipotua","Papa, salchicha, chorizo, capa de salsas, queso costeño, carne de res, pollo, lechuga, ripio/fosforito, maíz tierno, queso mozarella, plátano maduro",[15000,29900,39000,73900,129900]],
+["Aja Sumerce","Papa, salchicha, lechuga, ripio/fosforito, queso costeño",[11000,18700,31700,54900,91800]],
+["Vegetariana","Papa, salchicha vegana, chorizo vegano, capa de salsas, queso costeño, lechuga, ripio/fosforito, maíz tierno, queso mozarella",[17000,25900,43900,73900,125900]],
+["Sincelejana","Papa, salchicha, capa de salsas, queso costeño, carne de hamburguesa, cebolla caramelizada, lechuga, ripio/fosforito, patacón, maíz tierno, queso mozarella",[18000,27900,40000,87900,149900]],
+["Colombiana","Papa, salchicha, chorizo, carne, pollo, lechuga, ripio/fosforito, capa de salsas, maíz tierno, queso mozarella, plátano maduro, queso cheddar, huevos de codorniz",[16000,31900,46900,78900,133900]]];
+const LISTS={
+"Entradas":[["Tajadas maduras con queso costeño",6000],["Patacones con ahogao y queso costeño",8000]],
+"Adiciones":[["Papa",4000],["Plátano",3000],["Maíz",3000],["Queso mozarella",4000],["Queso costeño",5000],["Salchicha",7000],["Chorizo",8000],["Queso cheddar",6000],["Carne",8000],["Pollo",6000],["Ají",2000],["Salsas de la casa",3000],["Salsa común",2000],["Huevo de codorniz x3",3000],["Salchicha vegana",8000],["Chorizo vegano",9000]],
+"Bebidas":[["Postobón personal",4500],["Postobón 1,5 L",7000],["Coca-Cola personal",5000],["Coca-Cola 1,5 L",8000],["Coca-Cola 2,5 L",12000],["Soda La tropical",8000],["Soda La frutos rojos",8000]]};
+const SALSAS=["Tártara","Ajo","Cilantro","Tomate","Maíz tierno","Rosada"];
+const $=id=>document.getElementById(id),fmt=n=>"$"+n.toLocaleString("es-CO");
+let cart=[];
+const secs=["Salchipapas","Entradas","Adiciones","Bebidas","Salsas"];
+$("nav").innerHTML=secs.map((s,i)=>`<button data-s="${i}"${i?"":' class="on"'}>${s}</button>`).join("");
+let h=`<section id="s0"><h2>Salchipapas</h2>`+SP.map((d,i)=>`<article class="dish"><h3>${d[0]}</h3><p class="ing">${d[1]}</p><div class="sizes">${SIZES.map((s,j)=>`<button class="sz" data-d="${i}" data-z="${j}"><b>${s[0]}</b><small>${s[1]}</small><span>${fmt(d[2][j])}</span></button>`).join("")}</div></article>`).join("")+"</section>";
+Object.keys(LISTS).forEach((k,i)=>{h+=`<section id="s${i+1}"><h2>${k}</h2>`+LISTS[k].map(([n,p])=>`<div class="row"><span>${n}</span><span class="qty"><span class="p">${fmt(p)}</span><button class="add" data-n="${n}" data-p="${p}" aria-label="Agregar ${n}">+</button></span></div>`).join("")+"</section>"});
+h+=`<section id="s4"><h2>Salsas</h2><p class="ing">Elige las salsas que quieres en tu pedido.</p><div class="sauces">${SALSAS.map(s=>`<label><input type="checkbox" value="${s}"> ${s}</label>`).join("")}</div></section>`;
+$("menu").innerHTML=h;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove("on"),1400)}
+function add(name,price){const it=cart.find(c=>c.n===name);it?it.q++:cart.push({n:name,p:price,q:1});render();toast("Agregado: "+name)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.z){const d=SP[b.dataset.d],z=+b.dataset.z;add(`Salchipapa ${d[0]} (${SIZES[z][0]})`,d[2][z])}
+ else if(b.dataset.n)add(b.dataset.n,+b.dataset.p);
+ else if(b.dataset.s){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));$("s"+b.dataset.s).scrollIntoView({behavior:"smooth"})}
+ else if(b.dataset.i){const it=cart[b.dataset.i];it.q+= +b.dataset.v;if(it.q<1)cart.splice(b.dataset.i,1);render()}
+});
+function render(){
+ const n=cart.reduce((a,c)=>a+c.q,0),t=cart.reduce((a,c)=>a+c.q*c.p,0);
+ $("cartBtn").textContent=n?`Ver pedido (${n}) · ${fmt(t)}`:"Tu pedido está vacío";
+ $("items").innerHTML=cart.length?cart.map((c,i)=>`<div class="row"><span>${c.n}<br><small class="p">${fmt(c.p*c.q)}</small></span><span class="qty"><button data-i="${i}" data-v="-1" aria-label="Quitar">−</button>${c.q}<button data-i="${i}" data-v="1" aria-label="Sumar">+</button></span></div>`).join(""):'<p class="ing">Agrega una salchipapa, una entrada o una bebida para empezar.</p>';
+ $("total").textContent=fmt(t);
+}
+$("cartBtn").onclick=()=>{render();$("sheet").classList.add("open")};
+$("close").onclick=()=>$("sheet").classList.remove("open");
+$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.remove("open")};
+$("entrega").onchange=()=>$("dirL").style.display=$("entrega").selectedIndex?"none":"";
+$("send").onclick=e=>{
+ const nom=$("nombre").value.trim(),dom=!$("entrega").selectedIndex,dir=$("dir").value.trim();
+ let m=!cart.length?"Agrega al menos un producto.":!nom?"Escribe tu nombre.":dom&&!dir?"Escribe la dirección de entrega.":"";
+ $("err").textContent=m;if(m){e.preventDefault();return}
+ const sal=[...document.querySelectorAll(".sauces input:checked")].map(x=>x.value);
+ const t=cart.reduce((a,c)=>a+c.q*c.p,0);
+ const L="━━━━━━━━━━━━━━",id=Date.now().toString().slice(-5);
+ const hora=new Date().toLocaleString("es-CO",{timeZone:"America/Bogota",dateStyle:"short",timeStyle:"short"});
+ let txt=`👑 *NUEVO PEDIDO · LA CIPOTUA*\n🧾 Pedido #${id}\n🕒 ${hora}\n${L}\n\n🍟 *PRODUCTOS*\n`+cart.map(c=>`▪️ *${c.q}x* ${c.n}\n      ${fmt(c.q*c.p)}`).join("\n");
+ if(sal.length)txt+=`\n\n🥫 *SALSAS*\n${sal.join(" · ")}`;
+ txt+=`\n\n${L}\n💰 *TOTAL: ${fmt(t)}*\n${L}\n\n👤 *CLIENTE*\nNombre: ${nom}\n${dom?"🛵":"🏪"} Entrega: ${$("entrega").value}`+(dom?`\n📍 Dirección: ${dir}`:"")+`\n💳 Pago: ${$("pago").value}`;
+ const nt=$("nota").value.trim();if(nt)txt+=`\n\n📝 *NOTAS*\n${nt}`;
+ $("send").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`;
+};
+render();
+</script></body></html>
